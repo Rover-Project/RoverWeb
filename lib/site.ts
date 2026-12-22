@@ -8,6 +8,8 @@ export const site = {
   branch: "main",
   /** Pasta das páginas dentro do repositório (para o link "Editar esta página"). */
   docsDir: "docs",
+  /** Páginas que só existem neste repositório (content/robo/), fora de Rover/docs. */
+  siteRepo: "https://github.com/Rover-Project/roverlib_docs",
   /** Pasta que contém o pacote roverlib (para os links de código-fonte da API). */
   srcDir: "roverlib/src",
 };

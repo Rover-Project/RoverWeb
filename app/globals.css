@@ -568,3 +568,29 @@ details.admonition > summary::-webkit-details-marker { display: none; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ===== Lista de componentes ============================================== */
+.comp-status {
+  display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; line-height: 1.6;
+  color: var(--st); background: color-mix(in srgb, var(--st) 12%, var(--surface));
+  --st: var(--warning);
+}
+.comp-status[data-status="tenho"] { --st: var(--tip); }
+.comp-status[data-status="comprado"] { --st: var(--note); }
+.comp-resumo { margin: 1.6em 0; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.doc .comp-resumo dl { display: flex; flex-wrap: wrap; gap: 10px 36px; margin: 0; }
+.comp-resumo dt { font-size: 0.86rem; color: var(--ink-2); }
+.comp-resumo dd { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -0.01em; }
+.doc .comp-aviso { margin: 10px 0 0; font-size: 0.88rem; color: var(--ink-2); }
+.comp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 16px; }
+.comp-card {
+  display: flex; flex-direction: column; overflow: hidden;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+}
+.comp-card img { display: block; width: 100%; background: #e9eff4; } /* fundo claro nos dois temas: há peças pretas */
+.comp-body { flex: 1; display: flex; flex-direction: column; gap: 7px; padding: 12px 16px 14px; font-size: 0.92rem; line-height: 1.45; }
+.doc .comp-body :is(h4, p) { margin: 0; }
+.comp-body h4 { line-height: 1.25; }
+.comp-qtd { font-weight: 700; }
+.comp-obs { color: var(--ink-2); font-size: 0.88rem; }
+.comp-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: auto !important; padding-top: 4px; }
