@@ -43,12 +43,12 @@ body:has(.viz-pagina) .site-footer { display: none; }
 .viz-resumo { padding: 10px 14px; border-bottom: 1px solid var(--line); display: grid; gap: 8px; font-size: 0.88rem; color: var(--ink-2); }
 .viz-resumo strong { color: var(--ink); font-size: 1.1rem; }
 .viz-resumo-linha { display: flex; justify-content: space-between; align-items: center; }
-.viz-filtros { display: flex; gap: 6px; }
-.viz-filtros button, .viz-aviso button, .viz-abrir, .viz-acoes > *, .viz-ferramentas button {
+.viz-baixar { display: flex; align-items: center; gap: 6px; }
+.viz-baixar button, .viz-aviso button, .viz-abrir, .viz-acoes > *, .viz-ferramentas button {
   border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 11px; font-weight: 600; white-space: nowrap;
 }
-.viz-filtros button { padding: 3px 11px; font-size: 0.85rem; }
-.viz-filtros button[aria-pressed="true"], .viz-acoes button[aria-pressed="true"], .viz-ferramentas button[aria-pressed="true"] {
+.viz-baixar button { padding: 3px 11px; font-size: 0.85rem; }
+.viz-acoes button[aria-pressed="true"], .viz-ferramentas button[aria-pressed="true"] {
   background: var(--viz-ativo); border-color: var(--viz-ativo); color: #fff;
 }
 .viz-rolagem { overflow-y: auto; flex: 1; padding-bottom: 10px; scrollbar-width: thin; }

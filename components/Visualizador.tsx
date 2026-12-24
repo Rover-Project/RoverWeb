@@ -4,23 +4,22 @@ import Link from "next/link";
 import { useTheme } from "next-themes";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import {
-  buscarComponente, categorias, classeStatus, comparar, componenteDaPeca, componentes, imagemDe, localizar, reais,
-  subtotal, temPosicao, totais, type Componente, type Local3D,
+  buscarComponente, categorias, comparar, componenteDaPeca, componentes, imagemDe, localizar, temPosicao,
+  type Componente, type Local3D,
 } from "@/lib/componentes";
 import type { CenaRover, Peca3D, Vista } from "@/lib/visualizador/cena";
+import { baixarPdf, baixarPlanilha } from "@/lib/visualizador/exportar";
 import { arquivoDoModelo, GRUPOS, metaPeca, type MetaPeca, type Montagem } from "@/lib/visualizador/pecas";
 import { site, withBase } from "@/lib/site";
 import { EyeIcon, EyeOffIcon } from "./icons";
 
 type Peca = Peca3D & MetaPeca;
 type Aba = "componentes" | "pecas";
-type Filtro = "todos" | "comprar" | "tenho";
 
-/** A lista de compras corresponde a esta montagem. */
+/** A lista de componentes corresponde a esta montagem. */
 const PADRAO: Montagem = { versao: "slam", tracao: "4x4", mesa: "180" };
 const GUARDADO = "rover-visualizador";
 const VISTAS: [Vista, string][] = [["iso", "Iso"], ["frente", "Frente"], ["lado", "Lado"], ["topo", "Topo"], ["baixo", "Baixo"]];
-const FILTROS: [Filtro, string][] = [["todos", "Todos"], ["comprar", "A comprar"], ["tenho", "Já tenho"]];
 
 function lerMontagem(): Montagem {
   try {
@@ -49,7 +48,6 @@ export function Visualizador() {
 
   const [aba, setAba] = useState<Aba>("componentes");
   const [painelAberto, setPainelAberto] = useState(false); // só vale no celular
-  const [filtro, setFiltro] = useState<Filtro>("todos");
   const [compId, setCompId] = useState<string | null>(null);
   const [pecaChave, setPecaChave] = useState<string | null>(null);
 
@@ -229,7 +227,7 @@ export function Visualizador() {
           </div>
           {aba === "componentes" ? (
             <ListaComponentes
-              filtro={filtro} mudarFiltro={setFiltro} selecionado={compId}
+              montagem={mt} selecionado={compId}
               escolher={(id) => escolherComponente(id === compId ? null : id)} chaves={pecas.map((p) => p.chave)}
             />
           ) : (
@@ -288,23 +286,36 @@ function Cartao({ caixa, fechar, children }: { caixa: RefObject<HTMLElement | nu
   );
 }
 
-const Status = ({ c }: { c: Componente }) => (
-  <span className="comp-status" data-status={classeStatus(c.status)}>{c.status}</span>
-);
+const nomeDaMontagem = (m: Montagem) =>
+  [m.versao === "slam" ? "SLAM" : "modular", m.tracao === "4x4" ? "tração 4×4" : "tração com direção", `mesa de ${m.mesa} mm`].join(", ");
 
-function ListaComponentes({ filtro, mudarFiltro, selecionado, escolher, chaves }: {
-  filtro: Filtro; mudarFiltro: (f: Filtro) => void; selecionado: string | null; escolher: (id: string) => void; chaves: string[];
+function ListaComponentes({ montagem, selecionado, escolher, chaves }: {
+  montagem: Montagem; selecionado: string | null; escolher: (id: string) => void; chaves: string[];
 }) {
-  const lista = componentes.filter((c) => filtro === "todos" || (classeStatus(c.status) === "comprar") === (filtro === "comprar"));
-  const t = totais();
+  const [baixando, setBaixando] = useState(false);
+  const [erro, setErro] = useState(false);
   const dif = chaves.length ? comparar(chaves) : { faltam: [], sobram: [] };
+
+  async function baixar(gerar: typeof baixarPdf) {
+    setBaixando(true);
+    setErro(false);
+    try {
+      await gerar({ montagem: nomeDaMontagem(montagem), ...dif });
+    } catch {
+      setErro(true);
+    }
+    setBaixando(false);
+  }
+
   return (
     <>
       <div className="viz-resumo">
-        <p><strong>{reais(t.falta)}</strong> falta comprar{t.semPreco > 0 && `, mais ${t.semPreco} itens sem preço`}</p>
-        <div className="viz-filtros" role="group" aria-label="Filtrar por status">
-          {FILTROS.map(([f, nome]) => <button type="button" key={f} aria-pressed={f === filtro} onClick={() => mudarFiltro(f)}>{nome}</button>)}
+        <div className="viz-baixar" role="group" aria-label="Baixar a lista de componentes">
+          <span>Baixar lista:</span>
+          <button type="button" disabled={baixando} onClick={() => baixar(baixarPdf)}>PDF</button>
+          <button type="button" disabled={baixando} onClick={() => baixar(baixarPlanilha)}>Planilha</button>
         </div>
+        {erro && <p role="alert">Não foi possível gerar o arquivo. Recarregue a página e tente de novo.</p>}
       </div>
       <div className="viz-rolagem">
         {(dif.faltam.length > 0 || dif.sobram.length > 0) && (
@@ -315,8 +326,7 @@ function ListaComponentes({ filtro, mudarFiltro, selecionado, escolher, chaves }
           </details>
         )}
         {categorias.map((cat) => {
-          const itens = lista.filter((c) => c.categoria === cat);
-          if (!itens.length) return null;
+          const itens = componentes.filter((c) => c.categoria === cat);
           return (
             <section key={cat}>
               <h2>{cat}</h2>
@@ -329,7 +339,7 @@ function ListaComponentes({ filtro, mudarFiltro, selecionado, escolher, chaves }
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         {img && <img src={img} alt="" width={64} height={44} loading="lazy" />}
                         <span className="viz-comp-nome">{c.nome}</span>
-                        <span className="viz-comp-meta">{c.qtd} × <Status c={c} /></span>
+                        <span className="viz-comp-meta">Quantidade: {c.qtd}</span>
                       </button>
                     </li>
                   );
@@ -367,7 +377,7 @@ function ListaPecas({ pecas, visivel, selecionada, escolher, alternar, mostrarTu
                 {itens.map((p) => (
                   <li key={p.chave} className="viz-peca" data-oculta={!visivel(p)}>
                     <button type="button" className="viz-peca-nome" aria-pressed={p.chave === selecionada} onClick={() => escolher(p.chave)}>
-                      <i style={{ background: p.cor }} /> <span>{p.nome}</span> {!p.impressa && <small>comprada</small>}
+                      <i style={{ background: p.cor }} /> <span>{p.nome}</span> {!p.impressa && <small>componente</small>}
                     </button>
                     <button type="button" className="viz-olho" onClick={() => alternar([p.chave])} aria-label={`${visivel(p) ? "Ocultar" : "Mostrar"} ${p.nome}`}>
                       {visivel(p) ? <EyeIcon /> : <EyeOffIcon />}
@@ -395,23 +405,18 @@ function FichaComponente({ c, local, carregado, raioX, mudarRaioX }: {
   c: Componente; local: Local3D; carregado: boolean; raioX: boolean; mudarRaioX: (v: boolean) => void;
 }) {
   const img = imagemDe(c);
-  const sub = subtotal(c);
   return (
     <>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       {img && <img src={img} alt={`Desenho: ${c.nome}`} width={320} height={220} />}
       <div className="viz-cartao-corpo">
         <h2>{c.nome}</h2>
-        <p className="viz-cartao-meta">{c.qtd} × <Status c={c} /></p>
+        <p className="viz-cartao-meta">Quantidade: {c.qtd}</p>
         {c.especificacao && <p>{c.especificacao}</p>}
         {c.observacoes && <p className="viz-suave">{c.observacoes}</p>}
-        {sub !== null && <p><strong>{reais(sub)}</strong>{c.qtd > 1 && ` (${c.qtd} × ${reais(c.preco!)})`}</p>}
         {carregado && <p className="viz-local" data-tipo={local.tipo}>{textoLocal(local, c)}</p>}
         {local.nota && <p className="viz-local" data-tipo="nota">{local.nota}</p>}
-        <div className="viz-acoes">
-          {local.chaves.length > 0 && <Alternador ligado={raioX} mudar={mudarRaioX}>Raio-X</Alternador>}
-          {c.link && <a href={c.link} target="_blank" rel="noopener noreferrer">{c.loja} ↗</a>}
-        </div>
+        {local.chaves.length > 0 && <div className="viz-acoes"><Alternador ligado={raioX} mudar={mudarRaioX}>Raio-X</Alternador></div>}
       </div>
     </>
   );
@@ -429,7 +434,7 @@ function FichaPeca({ p, verComponente, raioX, mudarRaioX }: {
       {img && <img src={img} alt={`Desenho: ${comp.nome}`} width={320} height={220} />}
       <div className="viz-cartao-corpo">
         <h2>{p.nome}</h2>
-        <p className="viz-suave">{p.impressa ? `Peça impressa, ${p.grupo.toLowerCase()}` : "Componente comprado"}</p>
+        <p className="viz-suave">{p.impressa ? `Peça impressa, ${p.grupo.toLowerCase()}` : "Componente pronto, não impresso"}</p>
         <p>Dimensões: <strong>{x} × {y} × {z} mm</strong></p>
         {p.arquivo && <p className="viz-suave">Arquivo: <code>{p.arquivo}</code> (.stl / .step)</p>}
         {!comp && !p.impressa && <p className="viz-local" data-tipo="nota">Ainda não está na lista de componentes.</p>}
