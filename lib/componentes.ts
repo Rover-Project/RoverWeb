@@ -1,5 +1,5 @@
 /**
- * Componentes a comprar (content/componentes.json, gerado da planilha por
+ * Componentes do Rover (content/componentes.json, gerado da planilha por
  * scripts/gen_componentes.py) e a ligação de cada um com as peças do modelo 3D.
  */
 import dados from "@/content/componentes.json";
@@ -9,12 +9,8 @@ export type Componente = {
   id: string;
   nome: string;
   qtd: number;
-  preco: number | null;
-  status: string;
   categoria: string;
   especificacao: string | null;
-  link: string | null;
-  loja: string | null;
   observacoes: string | null;
   imagem: string | null;
 };
@@ -70,7 +66,7 @@ const NO_3D: Record<string, No3D> = {
   "parafuso-m2-6": { perto: /^(sensor_cam_|modulo_cam_|pantilt_cabeca)/ },
 };
 
-/** Comprados que aparecem em alguma montagem do modelo, mas não estão na planilha. */
+/** Componentes que aparecem em alguma montagem do modelo, mas não estão na planilha. */
 const FORA_DA_LISTA = [
   { nome: "LiDAR TF-Luna", pecas: /^sensor_tfluna/ },
   { nome: "Servo SG90", pecas: /^servo_(pan|tilt)/ },
@@ -118,21 +114,4 @@ export function comparar(chaves: string[]): { faltam: string[]; sobram: string[]
   return { faltam, sobram };
 }
 
-const moeda = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
-export const reais = (n: number) => moeda.format(n);
-export const subtotal = (c: Componente) => (c.preco === null ? null : c.preco * c.qtd);
 export const imagemDe = (c: Componente) => (c.imagem ? withBase(`/assets/componentes/${c.imagem}`) : null);
-export const classeStatus = (s: string) => (s === "Já tenho" ? "tenho" : s === "Comprado" ? "comprado" : "comprar");
-
-/** Mesmas contas do topo da planilha, mais a quantidade de itens a comprar sem preço. */
-export function totais(lista = componentes) {
-  const soma = (l: Componente[]) => l.reduce((t, c) => t + (subtotal(c) ?? 0), 0);
-  const aComprar = lista.filter((c) => classeStatus(c.status) === "comprar");
-  return {
-    total: soma(lista),
-    gasto: soma(lista.filter((c) => c.status === "Comprado")),
-    falta: soma(aComprar),
-    aComprar: aComprar.length,
-    semPreco: aComprar.filter((c) => c.preco === null).length,
-  };
-}

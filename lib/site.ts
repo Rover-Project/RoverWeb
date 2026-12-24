@@ -1,14 +1,15 @@
 /** Dados gerais do site. */
-const docs = (process.env.NEXT_PUBLIC_DOCS_URL ?? "").replace(/\/+$/, "");
+const docs = "https://roverlibdocs.vercel.app";
 
 export const site = {
   name: "RoverWeb",
   description: "Visualizador 3D interativo do Rover, com a lista de componentes localizada no robô.",
   repo: "https://github.com/Rover-Project/RoverWeb",
-  /** Site da documentação (RoverLib-Docs), quando configurado. */
-  docs: docs || null,
+  /** Outros sites do ecossistema. */
+  docs,
+  boot: "https://roverboot.vercel.app",
   /** Página com a lista completa de componentes. */
-  listaComponentes: docs ? `${docs}/robo/componentes/` : null,
+  listaComponentes: `${docs}/robo/componentes/`,
 };
 
 /** Prefixo do site quando publicado em subpasta. */

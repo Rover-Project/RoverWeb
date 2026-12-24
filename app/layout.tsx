@@ -34,7 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <a href={site.repo} target="_blank" rel="noopener noreferrer">
                 GitHub
               </a>
-              .
+              . Veja também: <a href={site.docs}>Documentação</a> e <a href={site.boot}>RoverBoot</a>.
             </div>
           </footer>
         </ThemeProvider>

@@ -561,6 +561,7 @@ details.admonition > summary::-webkit-details-marker { display: none; }
   .page-nav a.next { grid-column: 1; }
   .lesson-rail .rail-label { display: none; }
 }
+@media (max-width: 700px) { .header-btn.eco { display: none; } }
 @media (max-width: 520px) {
   .header-btn.gh .label { display: none; }
   .hero h1 { font-size: 3rem; }

@@ -1,6 +1,6 @@
 # RoverWeb
 
-Simulador e visualizador 3D do Rover, do Projeto ROVER (UFPI).
+Simulador e visualizador 3D do Rover, do Projeto ROVER (UFPI). O visualizador está em <https://roverweb-hazel.vercel.app>.
 
 | Parte | Pasta | Onde roda |
 |---|---|---|
@@ -20,7 +20,7 @@ npm run typecheck
 npm run build        # site estático em out/
 ```
 
-Na Vercel, importe o repositório com as opções padrão e defina `NEXT_PUBLIC_DOCS_URL` com o endereço do site da documentação (ver `.env.example`).
+Na Vercel, importe o repositório com as opções padrão. Os endereços dos outros sites do ecossistema ficam em `lib/site.ts`.
 
 Os oito `.glb` em `public/modelos/` são as montagens (SLAM ou modular, 4×4 ou com direção, mesa de 180 ou 220 mm). Para atualizar o robô, substitua-os mantendo os nomes; peças novas ganham título e grupo em `lib/visualizador/pecas.ts`.
 

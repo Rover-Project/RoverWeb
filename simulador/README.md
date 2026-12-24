@@ -7,7 +7,7 @@ python simulador                  # na raiz do repositório
 python simulador meu_projeto
 ```
 
-Requer a [RoverLib](https://github.com/Rover-Project/RoverLib) instalada ou clonada ao lado deste repositório. O guia de uso está na página **Simulador** da [documentação](https://github.com/Rover-Project/RoverLib-Docs/blob/main/content/simulador.md).
+Requer a [RoverLib](https://github.com/Rover-Project/RoverLib) instalada ou clonada ao lado deste repositório. O guia de uso está na página **Simulador** da [documentação](https://roverlibdocs.vercel.app/simulador/).
 
 | Pasta ou arquivo | Conteúdo |
 |---|---|

@@ -2,6 +2,7 @@
 Gera content/componentes.json a partir da planilha lista_componentes.xlsx (aba "Compras").
 
 O JSON alimenta a página "Lista de componentes" e o painel do visualizador 3D.
+Preços, status e lojas ficam só na planilha.
 Usa só a biblioteca padrão do Python, então não precisa instalar nada.
 
 Uso:
@@ -18,7 +19,6 @@ import unicodedata
 import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
-from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 IMAGENS = ROOT / "public" / "assets" / "componentes"
@@ -28,24 +28,10 @@ REL = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"
 COLUNAS = {
     "Item": "nome",
     "Qtd": "qtd",
-    "Preço unit.": "preco",
-    "Status": "status",
     "Categoria": "categoria",
     "Especificação": "especificacao",
-    "Loja / link": "link",
     "Observações": "observacoes",
 }
-LOJAS = {
-    "mercadolivre.com.br": "Mercado Livre",
-    "aliexpress.com": "AliExpress",
-    "shopee.com.br": "Shopee",
-    "eletrogate.com": "Eletrogate",
-    "pololu.com": "Pololu",
-    "casadarobotica.com": "Casa da Robótica",
-    "marinostore.com": "Marinostore",
-}
-# Únicos parâmetros mantidos nos links; o resto é rastreamento de anúncio.
-PARAMETROS_UTEIS = {"pdp_filters"}
 
 
 def slug(texto):
@@ -53,19 +39,6 @@ def slug(texto):
     s = "".join(c for c in s if not unicodedata.combining(c)).lower()
     s = re.sub(r"(?<=\d)[.,](?=\d)", "-", s)
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
-
-
-def limpar_link(url):
-    p = urlsplit(url)
-    if p.scheme not in ("http", "https"):
-        return None
-    query = urlencode([(k, v) for k, v in parse_qsl(p.query) if k in PARAMETROS_UTEIS])
-    return urlunsplit((p.scheme, p.netloc, p.path, query, ""))
-
-
-def nome_da_loja(url):
-    host = urlsplit(url).hostname or ""
-    return next((nome for dominio, nome in LOJAS.items() if host.endswith(dominio)), host.removeprefix("www."))
 
 
 def ler_aba(arquivo, aba):
@@ -127,17 +100,12 @@ def main():
         imagem = next((f"{ident}.{e}" for e in ("webp", "jpg", "png", "svg") if (IMAGENS / f"{ident}.{e}").exists()), None)
         if not imagem:
             print(f"aviso: sem imagem para {ident}", file=sys.stderr)
-        link = limpar_link(d["link"]) if d.get("link") else None
         itens.append({
             "id": ident,
             "nome": d["nome"],
             "qtd": numero(d.get("qtd")) or 1,
-            "preco": numero(d.get("preco")),
-            "status": d.get("status") or "A comprar",
             "categoria": d.get("categoria") or "Outros",
             "especificacao": d.get("especificacao"),
-            "link": link,
-            "loja": nome_da_loja(link) if link else None,
             "observacoes": d.get("observacoes"),
             "imagem": imagem,
         })

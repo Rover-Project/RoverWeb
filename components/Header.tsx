@@ -29,11 +29,8 @@ export function Header() {
           RoverWeb <small>visualizador 3D</small>
         </Link>
         <div className="header-spacer" />
-        {site.docs && (
-          <a className="header-btn" href={site.docs}>
-            Documentação
-          </a>
-        )}
+        <a className="header-btn" href={site.docs}>Documentação</a>
+        <a className="header-btn eco" href={site.boot}>RoverBoot</a>
         <ThemeToggle />
         <a className="header-btn gh" href={site.repo} target="_blank" rel="noopener noreferrer">
           <GitHubIcon />
