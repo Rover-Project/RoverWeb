@@ -1,0 +1,72 @@
+{
+ "nome": "Sala com obstáculos",
+ "descricao": "Caixas, colunas e uma bola vermelha. Boa para o Lidar e para buscar a bola.",
+ "tamanho": [
+  4,
+  3
+ ],
+ "piso": "#8a8378",
+ "parede": "#d5dade",
+ "inicio": [
+  -1.5,
+  0,
+  0
+ ],
+ "linhas": [],
+ "objetos": [
+  {
+   "tipo": "caixa",
+   "x": 0,
+   "y": 0.1,
+   "comprimento": 0.35,
+   "largura": 0.35,
+   "altura": 0.3,
+   "cor": "#b08050",
+   "angulo": 20
+  },
+  {
+   "tipo": "caixa",
+   "x": 1.1,
+   "y": -0.9,
+   "comprimento": 0.5,
+   "largura": 0.3,
+   "altura": 0.35,
+   "cor": "#5d7f5a",
+   "angulo": 0
+  },
+  {
+   "tipo": "cilindro",
+   "x": 0.6,
+   "y": 1.0,
+   "raio": 0.12,
+   "altura": 0.45,
+   "cor": "#2f6fb0"
+  },
+  {
+   "tipo": "cilindro",
+   "x": -0.7,
+   "y": -0.95,
+   "raio": 0.1,
+   "altura": 0.4,
+   "cor": "#7a5ba6"
+  },
+  {
+   "tipo": "caixa",
+   "x": -0.9,
+   "y": 1.1,
+   "comprimento": 0.3,
+   "largura": 0.25,
+   "altura": 0.2,
+   "cor": "#c9a227",
+   "angulo": -15
+  },
+  {
+   "tipo": "bola",
+   "x": 0,
+   "y": -0.75,
+   "raio": 0.045,
+   "cor": "#c81e1e",
+   "movel": false
+  }
+ ]
+}

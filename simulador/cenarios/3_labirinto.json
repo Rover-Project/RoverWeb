@@ -1,0 +1,76 @@
+{
+ "nome": "Labirinto",
+ "descricao": "Corredores de 1 m. Saia do canto de baixo e chegue à bola verde usando o Lidar.",
+ "tamanho": [
+  4,
+  4
+ ],
+ "piso": "#93908a",
+ "parede": "#cfd6dc",
+ "inicio": [
+  -1.5,
+  -1.5,
+  90
+ ],
+ "linhas": [],
+ "objetos": [
+  {
+   "tipo": "caixa",
+   "x": -1,
+   "y": -0.5,
+   "comprimento": 0.04,
+   "largura": 3,
+   "altura": 0.25,
+   "cor": "#3f6f8f",
+   "angulo": 0
+  },
+  {
+   "tipo": "caixa",
+   "x": -0.5,
+   "y": 1,
+   "comprimento": 1.04,
+   "largura": 0.04,
+   "altura": 0.25,
+   "cor": "#3f6f8f",
+   "angulo": 0
+  },
+  {
+   "tipo": "caixa",
+   "x": 0,
+   "y": 0.0,
+   "comprimento": 0.04,
+   "largura": 2,
+   "altura": 0.25,
+   "cor": "#3f6f8f",
+   "angulo": 0
+  },
+  {
+   "tipo": "caixa",
+   "x": 1,
+   "y": -1.0,
+   "comprimento": 0.04,
+   "largura": 2,
+   "altura": 0.25,
+   "cor": "#3f6f8f",
+   "angulo": 0
+  },
+  {
+   "tipo": "caixa",
+   "x": 1,
+   "y": 1.5,
+   "comprimento": 0.04,
+   "largura": 1,
+   "altura": 0.25,
+   "cor": "#3f6f8f",
+   "angulo": 0
+  },
+  {
+   "tipo": "bola",
+   "x": 1.5,
+   "y": -1.6,
+   "raio": 0.05,
+   "cor": "#2e9e3f",
+   "movel": false
+  }
+ ]
+}

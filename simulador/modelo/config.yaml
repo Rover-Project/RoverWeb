@@ -1,0 +1,35 @@
+# Configuração do Rover. O mesmo arquivo serve no simulador e no Rover real.
+
+motors:
+  right: [17, 26]        # pinos do motor direito na L298N
+  left: [25, 16]         # pinos do motor esquerdo
+  calibration:           # se o Rover puxar para um lado, reduza a roda mais forte (ex.: 0.95)
+    right: 1
+    left: 1
+  max_speed: 0.3         # m/s de uma roda com potência 100 (para set_velocity)
+  track_width: 0.63      # m: valor efetivo no giro (as rodas arrastam), maior que o medido com a trena
+
+camera:
+  width: 640
+  height: 480
+  fps: 30
+
+lidar:
+  port: /dev/ttyAMA0
+
+imu:
+  invert: false
+
+pan_tilt:
+  pan:
+    channel: 0
+    invert: true         # no Rover, o servo gira ao contrário
+    min: -50
+    max: 50
+    degrees_per_second: [125, 100]
+    calibration_speed: 20
+  tilt:
+    channel: 1
+    min: 45
+    max: 135
+    center: 90

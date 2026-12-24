@@ -1,0 +1,17 @@
+{
+ "nome": "Espaço livre",
+ "descricao": "Sala vazia, para treinar movimento, calibração e giros.",
+ "tamanho": [
+  4,
+  4
+ ],
+ "piso": "#8c8c88",
+ "parede": "#cfd6dc",
+ "inicio": [
+  0,
+  0,
+  0
+ ],
+ "linhas": [],
+ "objetos": []
+}

@@ -1,0 +1,20 @@
+{
+  "_leia": "Medidas do Rover simulado. As marcadas como estimativa devem ser trocadas pelas do Rover real.",
+  "comprimento": 0.25,
+  "largura": 0.22,
+  "raio_roda": 0.034,
+  "velocidade_maxima": 0.30,
+  "tempo_volta_55": 12.0,
+  "zona_morta": 12,
+  "resposta_motor": 0.15,
+  "camera_frente": 0.10,
+  "camera_altura": 0.15,
+  "camera_fov_diagonal": 80,
+  "lidar_frente": 0.125,
+  "lidar_altura": 0.055,
+  "pan_graus_por_segundo": [125, 100],
+  "pan_velocidade_medida": 20,
+  "pan_limite_cabo": 90,
+  "pinos": {"direito": [17, 26], "esquerdo": [25, 16]},
+  "servos": {"pan": 0, "tilt": 1}
+}

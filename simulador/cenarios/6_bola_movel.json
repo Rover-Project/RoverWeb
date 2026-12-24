@@ -1,0 +1,26 @@
+{
+ "nome": "Bola em movimento",
+ "descricao": "A bola vermelha passeia pela sala. Para seguir objetos com as rodas ou só com a câmera.",
+ "tamanho": [
+  4,
+  4
+ ],
+ "piso": "#8c8c88",
+ "parede": "#cfd6dc",
+ "inicio": [
+  -1,
+  0,
+  0
+ ],
+ "linhas": [],
+ "objetos": [
+  {
+   "tipo": "bola",
+   "x": 0.7,
+   "y": 0,
+   "raio": 0.06,
+   "cor": "#c81e1e",
+   "movel": true
+  }
+ ]
+}

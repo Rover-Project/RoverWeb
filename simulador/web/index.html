@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador do Rover</title>
+<link rel="icon" href="icone.svg">
+<link rel="stylesheet" href="estilo.css">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.js"}}</script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <h1>Rover<span>Sim</span></h1>
+  <div class="grupo">
+    <button id="executar" class="primario" title="Salva e executa (Ctrl+Enter)">▶ Executar</button>
+    <button id="parar" disabled title="Interrompe o programa, como Ctrl+C. Clique de novo para forçar.">■ Parar</button>
+  </div>
+  <div class="grupo">
+    <button id="pausar" aria-pressed="false" title="Congela o mundo e o tempo do programa">Pausar</button>
+    <label class="sr" for="velocidade">Velocidade da simulação</label>
+    <select id="velocidade" title="Velocidade da simulação">
+      <option value="1">Tempo real</option><option value="0.5">Metade</option><option value="0.25">Um quarto</option>
+    </select>
+    <button id="reiniciar" title="Volta o Rover ao ponto de partida">Reposicionar</button>
+  </div>
+  <div class="grupo">
+    <label for="cenario">Cenário</label>
+    <select id="cenario"></select>
+    <details class="menu">
+      <summary>Ajustes</summary>
+      <div class="painel">
+        <h3>Imperfeições do robô</h3>
+        <label class="linha"><input type="checkbox" id="ruido"> Ruído nos sensores e na câmera</label>
+        <label>Força do motor direito <output></output>
+          <input type="range" data-ajuste="motor_direito" min="70" max="100" data-unidade="%"></label>
+        <label>Zona morta dos motores <output></output>
+          <input type="range" data-ajuste="zona_morta" min="0" max="40" data-unidade="%"></label>
+        <label>Tempo de uma volta a 55% <output></output>
+          <input type="range" data-ajuste="tempo_volta_55" min="2" max="20" step="0.5" data-unidade=" s"></label>
+        <p>Meça a volta no seu Rover e use o mesmo valor aqui e em <code>turn_degrees(time_to_turn=...)</code>.</p>
+        <h3>Cenário</h3>
+        <div class="grupo"><a class="botao" href="/api/exportar">Baixar</a>
+          <button id="importar">Abrir arquivo…</button><input type="file" id="arquivo-cenario" accept=".json" hidden></div>
+      </div>
+    </details>
+  </div>
+  <span id="situacao" role="status"></span>
+</header>
+
+<main>
+  <section id="codigo" aria-label="Programa">
+    <div class="barra">
+      <label class="sr" for="arquivo">Arquivo</label>
+      <select id="arquivo"></select>
+      <button id="novo" title="Cria um arquivo .py no projeto">Novo</button>
+      <button id="salvar" disabled title="Ctrl+S">Salvar</button>
+    </div>
+    <div id="editor">
+      <pre id="numeros" aria-hidden="true"></pre>
+      <div id="folha">
+        <pre id="cores" aria-hidden="true"></pre>
+        <textarea id="texto" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Código do programa"></textarea>
+      </div>
+    </div>
+    <div class="barra"><h2>Terminal</h2><button id="limpar">Limpar</button></div>
+    <pre id="terminal" tabindex="0" aria-label="Saída do programa"></pre>
+    <form id="entrada"><label class="sr" for="linha">Entrada do programa</label>
+      <input id="linha" placeholder="Resposta para input()" disabled autocomplete="off"><button disabled>Enviar</button></form>
+  </section>
+
+  <section id="mundo" aria-label="Mundo simulado">
+    <canvas id="tela" aria-label="Vista 3D do Rover. Arraste para girar, use a roda para aproximar."></canvas>
+    <div class="flutua topo">
+      <div class="grupo" id="vistas">
+        <button data-vista="livre" aria-pressed="true">Livre</button><button data-vista="cima" aria-pressed="false">De cima</button>
+        <button data-vista="seguir" aria-pressed="false">Seguir</button><button data-vista="perto" aria-pressed="false">Ver o Rover</button>
+      </div>
+      <div class="grupo">
+        <span>Adicionar</span>
+        <button data-novo="caixa">Caixa</button><button data-novo="cilindro">Cilindro</button><button data-novo="bola">Bola</button>
+        <button id="limpar-rastro">Apagar rastro</button>
+      </div>
+    </div>
+    <div id="selecao" class="flutua" hidden></div>
+    <p id="aviso" class="flutua" hidden></p>
+  </section>
+
+  <aside aria-label="Instrumentos">
+    <section>
+      <h2>Câmera do Rover</h2>
+      <img id="camera" alt="Imagem da câmera do Rover simulado" width="480" height="360">
+    </section>
+    <section id="janelas" hidden>
+      <h2>Janelas do programa</h2>
+      <p class="dica">As teclas vão para o programa quando o cursor não está em um campo de texto.</p>
+      <div id="lista-janelas"></div>
+    </section>
+    <section>
+      <h2>Sensores e motores</h2>
+      <dl id="dados">
+        <dt>Lidar</dt><dd id="d-lidar"></dd>
+        <dt>Giroscópio</dt><dd id="d-giro"></dd>
+        <dt>Câmera</dt><dd id="d-pan"></dd>
+        <dt>Posição</dt><dd id="d-pos"></dd>
+        <dt>Percurso</dt><dd id="d-andou"></dd>
+      </dl>
+      <div class="motores">
+        <span>Esquerdo</span><div class="medidor"><i id="m-esq"></i></div><output id="v-esq"></output>
+        <span>Direito</span><div class="medidor"><i id="m-dir"></i></div><output id="v-dir"></output>
+      </div>
+      <canvas id="grafico" width="300" height="80" role="img" aria-label="Distância do Lidar nos últimos 15 segundos"></canvas>
+      <p class="dica">Distância do Lidar nos últimos 15 s (0 a 300 cm)</p>
+    </section>
+    <section id="manual">
+      <h2>Dirigir manualmente</h2>
+      <div class="direcional">
+        <button data-mover="1,1" style="grid-area:c" aria-label="Frente">▲</button>
+        <button data-mover="-1,1" style="grid-area:e" aria-label="Girar para a esquerda">◀</button>
+        <button data-mover="1,-1" style="grid-area:d" aria-label="Girar para a direita">▶</button>
+        <button data-mover="-1,-1" style="grid-area:b" aria-label="Ré">▼</button>
+      </div>
+      <label>Potência <output>60%</output><input type="range" id="potencia" min="15" max="100" value="60"></label>
+      <div class="grupo"><span>Câmera</span>
+        <button data-pan="-0.15" aria-label="Câmera para a esquerda">◀</button><button data-pan="0.15" aria-label="Câmera para a direita">▶</button>
+        <button data-tilt="5" aria-label="Câmera para cima">▲</button><button data-tilt="-5" aria-label="Câmera para baixo">▼</button></div>
+      <p class="dica">Ou use W A S D e as setas, sem programa em execução.</p>
+    </section>
+    <section>
+      <h2>Componentes do Rover</h2>
+      <div id="componentes"></div>
+      <div id="ficha" aria-live="polite"></div>
+    </section>
+  </aside>
+</main>
+
+<dialog id="pergunta"><p></p><form method="dialog" class="grupo"></form></dialog>
+</body>
+</html>
