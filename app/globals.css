@@ -31,7 +31,7 @@
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
   --header-h: 60px;
-  --tabs-h: 46px;
+  --tabs-h: 0px;  /* sem abas de seção neste site */
   --sidebar-w: 268px;
   --toc-w: 232px;
   --radius: 10px;

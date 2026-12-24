@@ -2,15 +2,12 @@ import type { Metadata, Viewport } from "next";
 import { ThemeProvider } from "next-themes";
 import "@fontsource-variable/atkinson-hyperlegible-next";
 import "@fontsource-variable/jetbrains-mono";
-import "katex/dist/katex.min.css";
 import "./globals.css";
 import { Header } from "@/components/Header";
-import { SearchDialog } from "@/components/SearchDialog";
-import { DocEnhancer } from "@/components/DocEnhancer";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { default: `${site.name}: documentação`, template: `%s | ${site.name}` },
+  title: { default: `${site.name}: visualizador 3D do Rover`, template: `%s | ${site.name}` },
   description: site.description,
 };
 
@@ -40,8 +37,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               .
             </div>
           </footer>
-          <SearchDialog />
-          <DocEnhancer />
         </ThemeProvider>
       </body>
     </html>

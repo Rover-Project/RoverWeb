@@ -9,7 +9,7 @@ import {
 } from "@/lib/componentes";
 import type { CenaRover, Peca3D, Vista } from "@/lib/visualizador/cena";
 import { arquivoDoModelo, GRUPOS, metaPeca, type MetaPeca, type Montagem } from "@/lib/visualizador/pecas";
-import { withBase } from "@/lib/site";
+import { site, withBase } from "@/lib/site";
 import { EyeIcon, EyeOffIcon } from "./icons";
 
 type Peca = Peca3D & MetaPeca;
@@ -338,7 +338,9 @@ function ListaComponentes({ filtro, mudarFiltro, selecionado, escolher, chaves }
             </section>
           );
         })}
-        <p className="viz-rodape"><Link href="/robo/componentes/">Ver a lista completa em uma página</Link></p>
+        {site.listaComponentes && (
+          <p className="viz-rodape"><Link href={site.listaComponentes}>Ver a lista completa em uma página</Link></p>
+        )}
       </div>
     </>
   );

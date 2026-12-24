@@ -5,7 +5,7 @@ export default function NotFound() {
     <main id="conteudo" className="home-body">
       <article className="doc">
         <h1>Página não encontrada</h1>
-        <p>O endereço pode ter mudado. Use a busca (Ctrl K) ou volte para o <Link href="/">início da documentação</Link>.</p>
+        <p>O endereço pode ter mudado. Volte para o <Link href="/">visualizador</Link>.</p>
       </article>
     </main>
   );
