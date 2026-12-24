@@ -5,7 +5,7 @@ export const site = {
   name: "RoverWeb",
   description: "Visualizador 3D interativo do Rover, com a lista de componentes localizada no robô.",
   repo: "https://github.com/Rover-Project/RoverWeb",
-  /** Site da documentação (roverlib_docs), quando configurado. */
+  /** Site da documentação (RoverLib-Docs), quando configurado. */
   docs: docs || null,
   /** Página com a lista completa de componentes. */
   listaComponentes: docs ? `${docs}/robo/componentes/` : null,

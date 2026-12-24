@@ -26,7 +26,7 @@ Os oito `.glb` em `public/modelos/` são as montagens (SLAM ou modular, 4×4 ou 
 
 A lista de componentes (`content/componentes.json` e os desenhos em `public/assets/componentes/`) é gerada da planilha `lista_componentes.xlsx`, que não é versionada: `npm run componentes`.
 
-O `roverlib_docs` embarca uma cópia do visualizador. A versão principal é a daqui; depois de mudá-la, rode `npm run sync:visualizador` lá.
+O `RoverLib-Docs` embarca uma cópia do visualizador. A versão principal é a daqui; depois de mudá-la, rode `npm run sync:visualizador` lá.
 
 ## Simulador
 
